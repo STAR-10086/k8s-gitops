@@ -31,7 +31,19 @@ patches:
         path: /metadata/annotations/external-dns.alpha.kubernetes.io~1hostname
         value: "ingress.319.ccsn.dev"
 
+  - path: ./nginx-config-patch.yaml
+    target:
+      kind: ConfigMap
+      name: i319-reroute-nginx-config
+      namespace: i319-reroute
+
   - path: ./nginx-subconfig-infra-patch.yaml
+    target:
+      kind: ConfigMap
+      name: i319-reroute-nginx-subconfig
+      namespace: i319-reroute
+
+  - path: ./nginx-subconfig-excalibur-patch.yaml
     target:
       kind: ConfigMap
       name: i319-reroute-nginx-subconfig
